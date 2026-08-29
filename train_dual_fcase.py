@@ -39,15 +39,6 @@ except ImportError:
 
 
 def dct_2d(x: torch.Tensor) -> torch.Tensor:
-    """
-    2D (DCT-II) - torch_dct
-    
-    Args:
-        x:  [B, C, H, W]
-    
-    Returns:
-        DCT [B, C, H, W]
-    """
     original_dtype = x.dtype
     needs_conversion = original_dtype == torch.float16
     
@@ -131,17 +122,7 @@ class MultiSpectralDCTLayer(nn.Module):
 
 
 class FCANetAttention(nn.Module):
-    """
-    FCANet: Frequency Channel Attention Networks ()
-    
-    : Qin et al., "FcaNet: Frequency Channel Attention Networks" (ICCV 2021)
-    GitHub: https://github.com/cfzd/FcaNet
-    
-    :
-        1. DCT
-        2. 
-        3. 
-    """
+  
     
     def __init__(self, channels: int, h: int, w: int, reduction: int = 16, freq_sel_method: str = 'top16'):
         """
@@ -260,30 +241,7 @@ class KDLoss(nn.Module):
 
 
 class DualBranchDistillationLoss(nn.Module):
-    """
-    
-    
-    ：，
-    
-    1 - （FCANet）：
-         →  → FCANet → 
-         → ，
-        
-    2 - （MGD）：
-         →  →  →  → 
-         → ，
-    
-    ：
-        L = α_freq * L_freq + α_spatial * (α_mgd * L_mgd)
-        
-    ：
-        - α_mgd (，0.00007): MGD，
-        - α_spatial (): 
-    
-    ：
-        - FCANet: Qin et al., "FcaNet: Frequency Channel Attention Networks" (ICCV 2021)
-        - MGD：MGD-master/cls/mmcls/distillation/losses/mgd.py
-    """
+
 
     def __init__(
         self,
@@ -293,14 +251,7 @@ class DualBranchDistillationLoss(nn.Module):
         freq_h: int = 7,
         freq_w: int = 7,
     ):
-        """
-        Args:
-            ms_channels: 
-            fca_reduction: FCANet（16）
-            lambda_mask: MGD
-            freq_h: FCANetDCT（7）
-            freq_w: FCANetDCT（7）
-        """
+     
         super().__init__()
         
         self.ms_channels = ms_channels
@@ -378,19 +329,7 @@ class DualBranchDistillationLoss(nn.Module):
         fixed_mask_seed=None,
         sample_ids=None,
     ):
-        """
         
-        
-        ：，
-        
-        Args:
-            student_feature:  [B, C_s, H_s, W_s]
-            teacher_feature:  [B, C_t, H_t, W_t]（）
-        
-        Returns:
-            freq_loss: 
-            spatial_loss: 
-        """
         if student_feature is None or teacher_feature is None:
             device = student_feature.device if student_feature is not None else (
                 teacher_feature.device if teacher_feature is not None else torch.device("cpu")
